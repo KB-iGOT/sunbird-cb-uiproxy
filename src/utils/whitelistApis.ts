@@ -6875,6 +6875,8 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
             ],
         },
         // RTS #6 Search interactions (library) (POST)
@@ -6883,6 +6885,8 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
             ],
         },
         // RTS #5 Copy interaction (POST)
@@ -6891,6 +6895,8 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
             ],
         },
         // RTS #2 Read (GET), #3 Update (PUT), #4 Delete (DELETE) interaction
@@ -6899,6 +6905,8 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
             ],
         },
         '/proxies/v8/survey/v2/createForm': {
