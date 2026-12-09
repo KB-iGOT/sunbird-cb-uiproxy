@@ -22,12 +22,20 @@ import { logInfo } from '../utils/logger'
  *
  * The redirect_uri is the same callback the normal login flow uses
  * (/protected/v8/resource/?auth_callback=1); resource.ts lands the user on
- * /page/home by default after the code exchange.
+ * /page/home by default after the code exchange - unless courseId is supplied,
+ * in which case a nested redirect_uri (/app/toc/<courseId>) is embedded in the
+ * callback URL; resource.ts already honours an incoming redirect_uri query
+ * param by redirecting there instead of /page/home once the code exchange
+ * completes, so Keycloak carries it through the round trip untouched.
  */
-export function buildIgotSpLink(idpClient: string, host: string, state: string): string {
+export function buildIgotSpLink(idpClient: string, host: string, state: string, courseId?: string): string {
   // Keycloak OIDC authorization endpoint, derived from the existing auth-server + realm config.
   const loginBaseUrl = `${CONSTANTS.PORTAL_AUTH_SERVER_URL}/realms/${CONSTANTS.KEYCLOAK_REALM}/protocol/openid-connect/auth`
-  const redirectUri = 'https://' + host + CONSTANTS.SAML_SP_REDIRECT_PATH
+  let redirectUri = 'https://' + host + CONSTANTS.SAML_SP_REDIRECT_PATH
+  if (courseId) {
+    const destination = 'https://' + host + '/app/toc/' + encodeURIComponent(courseId)
+    redirectUri += '&redirect_uri=' + encodeURIComponent(destination)
+  }
   logInfo('saml-test buildIgotSpLink: idpClient=' + idpClient + ' host=' + host
     + ' loginBaseUrl=' + loginBaseUrl + ' redirectUri=' + redirectUri)
   const params = new URLSearchParams()
