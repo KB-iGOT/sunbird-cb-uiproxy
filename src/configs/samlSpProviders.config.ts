@@ -28,15 +28,25 @@ import { logInfo } from '../utils/logger'
  * It is added to the callback as its own redirect_uri query param, which survives the
  * code exchange (keycloak-connect only strips auth_callback/state/session_state) and
  * which resource.ts then redirects to.
+ *
+ * The same redirect_uri must also be stored in the express session as auth_redirect_uri (see
+ * samlDeeplink.ts): keycloak-connect's postAuth sends that session value as redirect_uri in the
+ * code-to-token exchange, and Keycloak rejects the code with invalid_code ("Incorrect
+ * redirect_uri") unless the two match exactly.
  */
-export function buildIgotSpLink(idpClient: string, host: string, state: string, postLoginRedirect?: string): string {
-  // Keycloak OIDC authorization endpoint, derived from the existing auth-server + realm config.
-  const loginBaseUrl = `${CONSTANTS.PORTAL_AUTH_SERVER_URL}/realms/${CONSTANTS.KEYCLOAK_REALM}/protocol/openid-connect/auth`
+export function buildIgotSpRedirectUri(host: string, postLoginRedirect?: string): string {
   let redirectUri = 'https://' + host + CONSTANTS.SAML_SP_REDIRECT_PATH
   if (postLoginRedirect) {
     const separator = redirectUri.includes('?') ? '&' : '?'
     redirectUri += separator + 'redirect_uri=' + encodeURIComponent(postLoginRedirect)
   }
+  return redirectUri
+}
+
+export function buildIgotSpLink(idpClient: string, host: string, state: string, postLoginRedirect?: string): string {
+  // Keycloak OIDC authorization endpoint, derived from the existing auth-server + realm config.
+  const loginBaseUrl = `${CONSTANTS.PORTAL_AUTH_SERVER_URL}/realms/${CONSTANTS.KEYCLOAK_REALM}/protocol/openid-connect/auth`
+  const redirectUri = buildIgotSpRedirectUri(host, postLoginRedirect)
   logInfo('saml-test buildIgotSpLink: idpClient=' + idpClient + ' host=' + host
     + ' loginBaseUrl=' + loginBaseUrl + ' redirectUri=' + redirectUri)
   const params = new URLSearchParams()

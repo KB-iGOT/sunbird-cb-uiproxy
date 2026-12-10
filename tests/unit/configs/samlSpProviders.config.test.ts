@@ -1,5 +1,30 @@
 import { CONSTANTS } from '../../../src/utils/env'
-import { buildIgotSpLink } from '../../../src/configs/samlSpProviders.config'
+import { buildIgotSpLink, buildIgotSpRedirectUri } from '../../../src/configs/samlSpProviders.config'
+
+describe('buildIgotSpRedirectUri', () => {
+  it('is the configured SAML callback on the given host', () => {
+    expect(buildIgotSpRedirectUri('portal.example.com')).toBe(
+      'https://portal.example.com' + CONSTANTS.SAML_SP_REDIRECT_PATH)
+  })
+
+  it('appends the post-login redirect as an encoded redirect_uri param', () => {
+    const toc = 'https://mybharat-portal.example.com/app/toc/do_123'
+    expect(buildIgotSpRedirectUri('portal.example.com', toc)).toBe(
+      'https://portal.example.com' + CONSTANTS.SAML_SP_REDIRECT_PATH + '&redirect_uri=' + encodeURIComponent(toc))
+  })
+
+  // The deeplink stores this value as session.auth_redirect_uri, which keycloak-connect sends
+  // as redirect_uri in the code exchange. Keycloak returns invalid_code unless it is exactly
+  // the redirect_uri of the auth request, so the two must never drift apart.
+  it.each([
+    ['without a post-login redirect', undefined],
+    ['with a post-login redirect', 'https://mybharat-portal.example.com/app/toc/do_114590707743064064129'],
+  ])('equals the redirect_uri inside the login url %s', (_label, postLoginRedirect) => {
+    const loginUrl = buildIgotSpLink('mybharat', 'mybharat-portal.example.com', 'state-1', postLoginRedirect)
+    expect(new URL(loginUrl).searchParams.get('redirect_uri')).toBe(
+      buildIgotSpRedirectUri('mybharat-portal.example.com', postLoginRedirect))
+  })
+})
 
 describe('buildIgotSpLink', () => {
   it('builds a Keycloak authorization URL with the expected fixed params', () => {

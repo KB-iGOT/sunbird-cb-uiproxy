@@ -1,6 +1,6 @@
 import express from 'express'
 import uuid from 'uuid'
-import { buildIgotSpLink } from '../configs/samlSpProviders.config'
+import { buildIgotSpLink, buildIgotSpRedirectUri } from '../configs/samlSpProviders.config'
 import { CONSTANTS } from '../utils/env'
 import { logDebug, logError, logInfo } from '../utils/logger'
 
@@ -49,16 +49,43 @@ samlDeeplink.get('/deeplink', (req, res) => {
   try {
     const host = req.get('host') || req.hostname
     const state = uuid.v4()
-    let url: string
     if (postLoginRedirect) {
       logInfo('saml-test /deeplink: post-login redirect for idp=' + idpClient + ' -> ' + postLoginRedirect)
-      url = buildIgotSpLink(idpClient, host, state, postLoginRedirect)
-    } else {
-      url = buildIgotSpLink(idpClient, host, state)
     }
+    const url = buildIgotSpLink(idpClient, host, state, postLoginRedirect || undefined)
+    const authRedirectUri = buildIgotSpRedirectUri(host, postLoginRedirect || undefined)
     logDebug('iGOT SAML deeplink built for idp=' + idpClient + ' -> ' + url)
-    logInfo('saml-test /deeplink: redirecting to Keycloak login url for idp=' + idpClient)
-    res.redirect(url)
+
+    if (!req.session) {
+      // Without a session keycloak-connect has nothing to send as redirect_uri in the code
+      // exchange, so Keycloak will reject the code with invalid_code.
+      logError('saml-test /deeplink: no express session on request; code exchange will fail'
+        + ' with invalid_code. idp=' + idpClient)
+      res.redirect(url)
+      return
+    }
+
+    // keycloak-connect's postAuth sends session.auth_redirect_uri as redirect_uri in the
+    // code-to-token call. It must equal the redirect_uri in the auth request above, or Keycloak
+    // rejects the code with invalid_code ("Incorrect redirect_uri"). protect()/forceLogin sets
+    // this for normal logins; this deeplink builds the auth URL itself, so set it here.
+    // tslint:disable-next-line: no-any
+    const session = req.session as any
+    const previousAuthRedirectUri = session.auth_redirect_uri
+    session.auth_redirect_uri = authRedirectUri
+    logInfo('saml-test /deeplink: set session auth_redirect_uri=' + authRedirectUri
+      + ' (previous=' + previousAuthRedirectUri + ') sessionId=' + req.sessionID + ' idp=' + idpClient)
+
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        logError('saml-test /deeplink: failed to save session before Keycloak redirect, sessionId='
+          + req.sessionID + ': ' + saveErr)
+      } else {
+        logInfo('saml-test /deeplink: session saved, redirecting to Keycloak login url for idp='
+          + idpClient + ' sessionId=' + req.sessionID)
+      }
+      res.redirect(url)
+    })
   } catch (err) {
     logError('saml-test /deeplink: failed to build deeplink for idp=' + idpClient + ': ' + err)
     res.status(500).json({ error: CONSTANTS.INTERNAL_SERVER_ERR_MSG })
