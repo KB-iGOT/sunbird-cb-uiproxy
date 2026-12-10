@@ -8905,6 +8905,13 @@ export const API_LIST = {
             ROLE.SPV_PUBLISHER,
           ],
         },
+        '/proxies/v8/ai/cbp/v1/learner/cbp-plan': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                 ROLE.PUBLIC,
+            ],
+        },
     },
     URL_PATTERN:
         [
