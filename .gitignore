@@ -30,3 +30,8 @@
 # System Files
 .DS_Store
 Thumbs.db
+
+# Local dev setup (mock upstream, dev tunnels, Postman files)
+local-dev/
+/postman/
+/.postman/

@@ -19,7 +19,7 @@ import { publicApiV8 } from './publicApi_v8/publicApiV8'
 import { refreshCampaignMicrositeConfigHandler } from './utils/campaignMicrositeConfig'
 import { CustomKeycloak } from './utils/custom-keycloak'
 import { CONSTANTS } from './utils/env'
-import { logDebug, logError, logSuccess } from './utils/logger'
+import { logDebug, logError, logInfo, logSuccess } from './utils/logger'
 import {
   getLogLevelHandler,
   resetLogLevelHandler,
@@ -179,7 +179,43 @@ export class Server {
   // tslint:disable-next-line: no-any
   private setKeyCloak(sessionConfig: any) {
     this.keycloak = new CustomKeycloak(sessionConfig)
+    this.app.use(this.logAuthCallback)
     this.app.use(this.keycloak.middleware)
+  }
+
+  /**
+   * Logs the redirect_uri that keycloak-connect's postAuth will send in the code exchange
+   * (session.auth_redirect_uri) next to the callback URL Keycloak actually redirected to. A
+   * mismatch makes Keycloak reject the code with CODE_TO_TOKEN_ERROR error="invalid_code"
+   * and the user sees access denied.
+   */
+  private logAuthCallback(req: express.Request, _res: express.Response, next: NextFunction) {
+    if (!req.query?.auth_callback || !req.query?.code) {
+      next()
+      return
+    }
+    try {
+      // tslint:disable-next-line: no-any
+      const session = req.session as any
+      const sessionRedirectUri = session ? session.auth_redirect_uri : undefined
+      const callbackUrl = new URL('https://' + (req.get('host') || req.hostname) + req.originalUrl)
+      // Keycloak appends these to the callback; they are not part of the original redirect_uri.
+      const appendedParams = ['code', 'state', 'session_state', 'iss']
+      appendedParams.forEach((param) => callbackUrl.searchParams.delete(param))
+      const callbackRedirectUri = callbackUrl.toString()
+      const matches = sessionRedirectUri === callbackRedirectUri
+      const message = 'auth-callback: path=' + req.path + ' sessionId=' + req.sessionID
+        + ' session.auth_redirect_uri=' + sessionRedirectUri
+        + ' callbackRedirectUri=' + callbackRedirectUri + ' matches=' + matches
+      if (matches) {
+        logInfo(message)
+      } else {
+        logError(message + ' -> code exchange will likely fail with invalid_code (Incorrect redirect_uri)')
+      }
+    } catch (err) {
+      logError('auth-callback: failed to log callback details: ' + err)
+    }
+    next()
   }
 
   private setExtFormsFramework() {

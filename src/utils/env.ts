@@ -274,6 +274,10 @@ export const CONSTANTS = {
   SSM_PORTAL_HOST: env.SSM_PORTAL_HOST || 'https://ssm-portal.igotkarmayogi.gov.in',
   SSM_REDIRECT_PATH: env.SSM_REDIRECT_PATH || '/page/home',
   SSM_DESTINATION_PORTAL_HOST: env.SSM_DESTINATION_PORTAL_HOST || 'ssm.igotkarmayogi.gov.in',
+  MYBHARAT_PORTAL_HOST: env.MYBHARAT_PORTAL_HOST || 'https://mybharat-portal.igotkarmayogi.gov.in',
+  MYBHARAT_DESTINATION_PORTAL_HOST: env.MY_DESTINATION_PORTAL_HOST || 'mybharat.igotkarmayogi.gov.in',
+  MYBHARAT_IDP: env.MYBHARAT_IDP || 'mybharat',
+  MYBHARAT_TOC_PATH: env.MYBHARAT_TOC_PATH || '/app/toc/',
 }
 
 export const RESTRICTED_PYTHON_STMT: string[] = process.env.RESTRICTED_CHARACTERS

@@ -106,3 +106,33 @@ describe('CB Plan V4 Admin User Dictionary', () => {
     )
   })
 })
+
+describe('course v1 batch admin getParticipants', () => {
+  const url = '/proxies/v8/course/v1/batch/admin/getParticipants'
+
+  it('whitelists the route with the admin, coordinator, trainer and content creator role checks', () => {
+    const entry = API_LIST.URL[url]
+
+    expect(entry).toBeDefined()
+    expect(entry.checksNeeded).toEqual(['ROLE_CHECK'])
+    expect(entry.ROLE_CHECK).toEqual([
+      ROLE.MDO_ADMIN,
+      ROLE.MDO_LEADER,
+      ROLE.PROGRAM_COORDINATOR,
+      ROLE.BP_PROGRAM_TRAINER,
+      ROLE.CONTENT_CREATOR,
+    ])
+  })
+
+  it('allows CONTENT_CREATOR (KB-16532)', () => {
+    expect(API_LIST.URL[url].ROLE_CHECK).toContain(ROLE.CONTENT_CREATOR)
+  })
+
+  it('does not allow PUBLIC users', () => {
+    expect(API_LIST.URL[url].ROLE_CHECK).not.toContain(ROLE.PUBLIC)
+  })
+
+  it('registers the route as a URL_PATTERN entry', () => {
+    expect(API_LIST.URL_PATTERN).toContain(url)
+  })
+})

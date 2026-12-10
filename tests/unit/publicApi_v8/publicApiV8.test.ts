@@ -36,7 +36,6 @@ function stubRouter(name: string) {
   return { [name]: router }
 }
 jest.mock('../../../src/publicApi_v8/chatBotTranscoderAPIIntegration', () => stubRouter('chatBotTranscoderAPIIntegration'))
-jest.mock('../../../src/publicApi_v8/downloadTest', () => stubRouter('downloadTest'))
 jest.mock('../../../src/publicApi_v8/ntpcAuth', () => stubRouter('ntpcAuth'))
 jest.mock('../../../src/publicApi_v8/oilAuth', () => stubRouter('oilAuth'))
 jest.mock('../../../src/publicApi_v8/parichayAuth', () => stubRouter('parichayAuth'))
@@ -165,7 +164,6 @@ describe('publicApiV8', () => {
       ['/ntpc/x', 'ntpcAuth'],
       ['/saml/x', 'samlDeeplink'],
       ['/playlist/x', 'youtubePlaylist'],
-      ['/downloadTest/30s/7GB', 'downloadTest'],
       ['/chatbot/v3/mobile/transcoder/x', 'chatBotTranscoderAPIIntegration'],
     ])('%s is handled by %s', async (path, marker) => {
       const res = await request().get(`${BASE}${path}`)

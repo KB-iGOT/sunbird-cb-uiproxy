@@ -110,6 +110,15 @@
     "cassandra-driver": "$cassandra-driver",
     "request": {
       "form-data": "^2.5.5"
-    }
+    },
+    "@types/express": "$@types/express",
+    "@types/express-serve-static-core": "^4.17.33"
+  },
+  "resolutions": {
+    "@types/express": "^4.17.17",
+    "@types/express-serve-static-core": "^4.17.33",
+    "cassandra-driver": "^4.10.0",
+    "**/request/form-data": "^2.5.5",
+    "tslint-config-airbnb/**/tslint": "^6.1.3"
   }
 }

@@ -22,6 +22,12 @@ jest.mock('../../src/publicApi_v8/publicApiV8', () => {
   const expressLib = require('express')
   const router = expressLib.Router()
   router.get('/ping', (_req: never, res: { json: (b: object) => void }) => res.json({ marker: 'publicApiV8' }))
+  // Test-only: stands in for the SAML deeplink storing the callback in the session.
+  // tslint:disable-next-line: no-any
+  router.get('/seed-auth-redirect', (req: any, res: any) => {
+    req.session.auth_redirect_uri = req.query.value
+    res.sendStatus(204)
+  })
   return { publicApiV8: router }
 })
 
@@ -125,8 +131,10 @@ jest.mock('../../src/utils/custom-keycloak', () => {
 
 import express from 'express'
 import supertest from 'supertest'
+import { buildIgotSpRedirectUri } from '../../src/configs/samlSpProviders.config'
 import { Server } from '../../src/server'
 import { CONSTANTS } from '../../src/utils/env'
+import * as logger from '../../src/utils/logger'
 
 // tslint:disable-next-line: no-var-requires
 const { __whitelistState } = require('../../src/utils/apiWhiteList')
@@ -240,6 +248,106 @@ describe('Server', () => {
     const instance: any = buildServerInstance()
     const res = await supertest(instance.app).get('/public/v8/does-not-exist')
     expect(res.status).toBe(404)
+  })
+})
+
+// keycloak-connect's postAuth sends session.auth_redirect_uri as redirect_uri in the code
+// exchange; if it differs from the callback Keycloak redirected to, Keycloak rejects the code
+// with invalid_code. logAuthCallback logs both values just before that exchange.
+describe('Server auth callback logging', () => {
+  const HOST = 'mybharat-portal.example.com'
+  // Keycloak appends these to the registered redirect_uri when it redirects back.
+  const KEYCLOAK_PARAMS = '&state=s-1&session_state=ss-1&iss=' + encodeURIComponent('https://kc.example.com/realms/sunbird')
+    + '&code=c-1'
+
+  let infoSpy: jest.SpyInstance
+  let errorSpy: jest.SpyInstance
+
+  beforeEach(() => {
+    infoSpy = jest.spyOn(logger, 'logInfo').mockImplementation(() => undefined)
+    errorSpy = jest.spyOn(logger, 'logError').mockImplementation(() => undefined)
+  })
+
+  afterEach(() => {
+    infoSpy.mockRestore()
+    errorSpy.mockRestore()
+  })
+
+  function callbackLogs(spy: jest.SpyInstance): string[] {
+    return spy.mock.calls.map((args) => String(args[0])).filter((msg) => msg.startsWith('auth-callback:'))
+  }
+
+  /** Seeds the session the way the deeplink does, then hits the callback the way Keycloak does. */
+  async function seedThenCallback(sessionRedirectUri: string, callbackPathAndQuery: string) {
+    // tslint:disable-next-line: no-any
+    const instance: any = buildServerInstance()
+    const agent = supertest.agent(instance.app)
+    await agent.get('/public/v8/seed-auth-redirect').set('Host', HOST).query({ value: sessionRedirectUri })
+    return agent.get(callbackPathAndQuery).set('Host', HOST)
+  }
+
+  it('logs matches=true for a mybharat deeplink callback whose session redirect_uri matches', async () => {
+    const toc = 'https://mybharat.example.com/app/toc/do_114590707743064064129'
+    const redirectUri = buildIgotSpRedirectUri(HOST, toc)
+    const callbackPath = redirectUri.replace('https://' + HOST, '') + KEYCLOAK_PARAMS
+
+    const res = await seedThenCallback(redirectUri, callbackPath)
+
+    // the request itself carries on through the (mocked) keycloak middleware untouched
+    expect(res.status).not.toBe(500)
+    const logs = callbackLogs(infoSpy)
+    expect(logs).toHaveLength(1)
+    expect(logs[0]).toContain('matches=true')
+    expect(logs[0]).toContain('session.auth_redirect_uri=' + redirectUri)
+    expect(logs[0]).toContain('callbackRedirectUri=' + redirectUri)
+    expect(callbackLogs(errorSpy)).toHaveLength(0)
+  })
+
+  it('logs matches=true for a plain deeplink callback', async () => {
+    const redirectUri = buildIgotSpRedirectUri(HOST)
+    const callbackPath = redirectUri.replace('https://' + HOST, '') + KEYCLOAK_PARAMS
+
+    await seedThenCallback(redirectUri, callbackPath)
+
+    expect(callbackLogs(infoSpy)).toEqual([expect.stringContaining('matches=true')])
+    expect(callbackLogs(errorSpy)).toHaveLength(0)
+  })
+
+  it('logs an error with matches=false when the session holds a stale redirect_uri', async () => {
+    const redirectUri = buildIgotSpRedirectUri(HOST, 'https://mybharat.example.com/app/toc/do_1')
+    const callbackPath = redirectUri.replace('https://' + HOST, '') + KEYCLOAK_PARAMS
+
+    await seedThenCallback('https://' + HOST + '/protected/v8/resource/?auth_callback=1', callbackPath)
+
+    const logs = callbackLogs(errorSpy)
+    expect(logs).toHaveLength(1)
+    expect(logs[0]).toContain('matches=false')
+    expect(logs[0]).toContain('invalid_code')
+    expect(callbackLogs(infoSpy)).toHaveLength(0)
+  })
+
+  it('logs an error with matches=false when the session has no redirect_uri at all', async () => {
+    // tslint:disable-next-line: no-any
+    const instance: any = buildServerInstance()
+    await supertest(instance.app)
+      .get('/protected/v8/ping?auth_callback=1' + KEYCLOAK_PARAMS).set('Host', HOST)
+
+    const logs = callbackLogs(errorSpy)
+    expect(logs).toHaveLength(1)
+    expect(logs[0]).toContain('session.auth_redirect_uri=undefined')
+    expect(logs[0]).toContain('matches=false')
+  })
+
+  it.each([
+    ['no auth_callback', '/protected/v8/ping?code=c-1'],
+    ['no code', '/protected/v8/ping?auth_callback=1&error=login_required'],
+    ['no query', '/public/v8/ping'],
+  ])('does not log for requests with %s', async (_label, path) => {
+    // tslint:disable-next-line: no-any
+    const instance: any = buildServerInstance()
+    await supertest(instance.app).get(path).set('Host', HOST)
+    expect(callbackLogs(infoSpy)).toHaveLength(0)
+    expect(callbackLogs(errorSpy)).toHaveLength(0)
   })
 })
 

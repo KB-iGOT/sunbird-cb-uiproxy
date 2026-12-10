@@ -3099,6 +3099,7 @@ export const API_LIST = {
                 ROLE.MDO_LEADER,
                 ROLE.PROGRAM_COORDINATOR,
                 ROLE.BP_PROGRAM_TRAINER,
+                ROLE.CONTENT_CREATOR,
             ],
         },
         '/proxies/v8/program/v2/batch/getParticipants': {
@@ -4042,6 +4043,8 @@ export const API_LIST = {
                 ROLE.PUBLIC,
                 ROLE.SPV_ADMIN,
                 ROLE.SPV_PUBLISHER,
+                ROLE.MDO_LEADER,
+                ROLE.MDO_ADMIN
             ],
         },
         '/proxies/v8/framework/v1/copy/:id': {
@@ -6873,6 +6876,18 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
+            ],
+        },
+        // RTS #2 Read interaction (POST, ids in the body)
+        '/proxies/v8/rts/v1/question-group/read': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
             ],
         },
         // RTS #6 Search interactions (library) (POST)
@@ -6881,14 +6896,38 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
             ],
         },
-        // RTS #2 Read (GET), #3 Update (PUT), #4 Delete (DELETE) interaction
+        // RTS #5 Copy interaction (POST)
+        '/proxies/v8/rts/v1/question-group/copy': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
+            ],
+        },
+        // RTS #3 Update (PUT), #3a Partial update (PATCH), #4 Delete (DELETE) interaction
         '/proxies/v8/rts/v1/program/:programId/question-group/:groupId': {
             checksNeeded: [CHECK.ROLE],
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.CONTENT_CREATOR,
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
+            ],
+        },
+        // RTS #14 Launch / Join a live interaction (POST); learners join too, RTS checks who may launch or join
+        '/proxies/v8/rts/v1/live-interaction/connect': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
+                ROLE.PUBLIC,
             ],
         },
         '/proxies/v8/survey/v2/createForm': {
@@ -9722,8 +9761,11 @@ export const API_LIST = {
             '/proxies/v8/workflow/blendedprogram/remove/approved/user',
             '/proxies/v8/forms/v2/bulkGetApplicationsById',
             '/proxies/v8/rts/v1/question-group',
+            '/proxies/v8/rts/v1/question-group/read',
             '/proxies/v8/rts/v1/question-group/search',
+            '/proxies/v8/rts/v1/question-group/copy',
             '/proxies/v8/rts/v1/program/:programId/question-group/:groupId',
+            '/proxies/v8/rts/v1/live-interaction/connect',
             '/proxies/v8/survey/v2/createForm',
             '/proxies/v8/survey/v2/updateForm',
             '/proxies/v8/survey/v2/getFormById',
