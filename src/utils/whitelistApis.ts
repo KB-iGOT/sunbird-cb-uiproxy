@@ -7449,6 +7449,13 @@ export const API_LIST = {
                 ROLE.PUBLIC,
             ],
         },
+        '/proxies/v8/forms/peersurvey/review': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.PUBLIC,
+            ],
+        },
         '/proxies/v8/v1/notifications/peervalidation/list': {
             checksNeeded: [CHECK.ROLE],
             // tslint:disable-next-line: object-literal-sort-keys
@@ -9795,6 +9802,7 @@ export const API_LIST = {
             '/proxies/v8/externaltraining/batch/create',
             '/proxies/v8/forms/peersurvey/end/:surveyId',
             '/proxies/v8/forms/peersurvey/submit',
+            '/proxies/v8/forms/peersurvey/review',
             '/proxies/v8/v1/notifications/peervalidation/list',
             '/proxies/v8/v1/notifications/v2/read',
             '/proxies/v8/externaltraining/v1/batch/getParticipants',
