@@ -21,6 +21,7 @@ const dedicatedPortalLogoutTargets = (): Array<{ portalHost: string, destination
   { portalHost: stripProtocol(CONSTANTS.ADI_PORTAL_HOST), destinationHost: CONSTANTS.ADIKARMAYOGI_PORTAL_HOST },
   { portalHost: stripProtocol(CONSTANTS.MNRE_PORTAL_HOST), destinationHost: CONSTANTS.MNRE_DESTINATION_PORTAL_HOST },
   { portalHost: stripProtocol(CONSTANTS.SSM_PORTAL_HOST), destinationHost: CONSTANTS.SSM_DESTINATION_PORTAL_HOST },
+  { portalHost: stripProtocol(CONSTANTS.MYBHARAT_PORTAL_HOST), destinationHost: CONSTANTS.MYBHARAT_DESTINATION_PORTAL_HOST }
 ]
 
 // Derive the final destination the browser lands on after KC clears its SSO session.
