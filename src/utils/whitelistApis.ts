@@ -6930,6 +6930,33 @@ export const API_LIST = {
                 ROLE.PUBLIC,
             ],
         },
+        // RTS report of an ended live interaction: CSV download (POST, reportType RESPONDENTS / QUESTION_RESULTS)
+        '/proxies/v8/rts/v1/live-interaction/report': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
+            ],
+        },
+        // RTS report: Reports tab question cards (POST)
+        '/proxies/v8/rts/v1/live-interaction/report/summary': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
+            ],
+        },
+        // RTS report: "Who responded" of a question, option or word (POST)
+        '/proxies/v8/rts/v1/live-interaction/report/respondents': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.PROGRAM_COORDINATOR,
+                ROLE.BP_PROGRAM_TRAINER,
+            ],
+        },
         '/proxies/v8/survey/v2/createForm': {
             checksNeeded: [CHECK.ROLE],
             // tslint:disable-next-line: object-literal-sort-keys
@@ -9773,6 +9800,9 @@ export const API_LIST = {
             '/proxies/v8/rts/v1/question-group/copy',
             '/proxies/v8/rts/v1/program/:programId/question-group/:groupId',
             '/proxies/v8/rts/v1/live-interaction/connect',
+            '/proxies/v8/rts/v1/live-interaction/report',
+            '/proxies/v8/rts/v1/live-interaction/report/summary',
+            '/proxies/v8/rts/v1/live-interaction/report/respondents',
             '/proxies/v8/survey/v2/createForm',
             '/proxies/v8/survey/v2/updateForm',
             '/proxies/v8/survey/v2/getFormById',
