@@ -4044,7 +4044,7 @@ export const API_LIST = {
                 ROLE.SPV_ADMIN,
                 ROLE.SPV_PUBLISHER,
                 ROLE.MDO_LEADER,
-                ROLE.MDO_ADMIN
+                ROLE.MDO_ADMIN,
             ],
         },
         '/proxies/v8/framework/v1/copy/:id': {
@@ -8600,7 +8600,7 @@ export const API_LIST = {
                 ROLE.STATE_ADMIN,
                 ROLE.MDO_LEADER,
                 ROLE.MDO_ADMIN,
-                ROLE.IGOT_SUPPORT_ADMIN
+                ROLE.IGOT_SUPPORT_ADMIN,
             ],
         },
         '/proxies/v8/user/v2/content/info': {
@@ -8852,7 +8852,7 @@ export const API_LIST = {
             ROLE_CHECK: [
                 ROLE.SPV_ADMIN,
             ],
-        },  
+        },
         '/proxies/v8/accessSettings/provider/v1/read/:partnerId': {
             checksNeeded: [CHECK.ROLE],
             // tslint:disable-next-line: object-literal-sort-keys

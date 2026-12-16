@@ -398,7 +398,14 @@ proxiesV8.post('/ai/assessments/v1/generate', (req, res) => {
   // Append all text fields from the parsed body
   if (req.body) {
     for (const key of Object.keys(req.body)) {
-      formData.append(key, req.body[key])
+      const value = req.body[key]
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          formData.append(key, String(item))
+        })
+      } else if (value !== undefined && value !== null) {
+        formData.append(key, String(value))
+      }
     }
   }
 

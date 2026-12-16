@@ -90,7 +90,7 @@ describe('CB Plan V4 Admin User Dictionary', () => {
       ROLE.STATE_ADMIN,
       ROLE.MDO_LEADER,
       ROLE.MDO_ADMIN,
-      ROLE.IGOT_SUPPORT_ADMIN
+      ROLE.IGOT_SUPPORT_ADMIN,
     ])
   })
 
