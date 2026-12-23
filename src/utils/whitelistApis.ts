@@ -110,6 +110,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/event/v4/publish/:do_id': {
@@ -4365,6 +4366,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/mentoring/v1/sessions/update': {
@@ -4552,6 +4554,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
                 ROLE.CONTENT_CREATOR,
                 ROLE.CONTENT_PUBLISHER,
                 ROLE.CONTENT_REVIEWER,
@@ -4999,6 +5002,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
 
         },
@@ -5014,6 +5018,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/user/event/read/:id': {
@@ -5021,6 +5026,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/user/event/state/read': {
@@ -5028,6 +5034,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/comment/search': {
@@ -5046,6 +5053,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
                 ROLE.CONTENT_CREATOR,
                 ROLE.CONTENT_PUBLISHER,
                 ROLE.CONTENT_REVIEWER,
@@ -5057,6 +5065,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
                 ROLE.CONTENT_CREATOR,
                 ROLE.CONTENT_PUBLISHER,
                 ROLE.CONTENT_REVIEWER,
@@ -5089,6 +5098,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
                 ROLE.CONTENT_CREATOR,
                 ROLE.CONTENT_PUBLISHER,
                 ROLE.CONTENT_REVIEWER,
@@ -5230,6 +5240,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
                 ROLE.CONTENT_CREATOR,
                 ROLE.CONTENT_PUBLISHER,
                 ROLE.CONTENT_REVIEWER,
@@ -5657,6 +5668,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
 
         },
@@ -5665,6 +5677,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/user/events/enroll/summary': {
@@ -5672,6 +5685,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/feedDiscussion/answerPost/like/:id': {
@@ -5728,6 +5742,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/feedDiscussion/v1/enrichData': {
@@ -5814,6 +5829,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/learner/certreg/v2/certs/validate': {
@@ -5949,6 +5965,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
                 ROLE.CONTENT_CREATOR,
                 ROLE.CONTENT_PUBLISHER,
                 ROLE.CONTENT_REVIEWER,
