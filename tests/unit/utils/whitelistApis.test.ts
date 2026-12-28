@@ -136,3 +136,51 @@ describe('course v1 batch admin getParticipants', () => {
     expect(API_LIST.URL_PATTERN).toContain(url)
   })
 })
+
+describe('events VOLUNTEER /ngo wrapper routes', () => {
+  const ngoWrapperRoutes = [
+    '/proxies/v8/user/ngo/events/list',
+    '/proxies/v8/user/ngo/events/v2/list',
+    '/proxies/v8/user/ngo/event/read',
+    '/proxies/v8/eventprogress/v1/ngo/event/state/update',
+    '/proxies/v8/certificate/dynamic/v1/ngo/generate',
+  ]
+
+  it.each(ngoWrapperRoutes)(
+    'whitelists %s with only the VOLUNTEER role check',
+    (url) => {
+      const entry = API_LIST.URL[url]
+
+      expect(entry).toBeDefined()
+      expect(entry.checksNeeded).toContain('ROLE_CHECK')
+      expect(entry.ROLE_CHECK).toContain(ROLE.VOLUNTEER)
+      expect(entry.ROLE_CHECK).not.toContain(ROLE.PUBLIC)
+    }
+  )
+
+  it.each(ngoWrapperRoutes)(
+    'registers %s as a URL_PATTERN entry',
+    (url) => {
+      expect(API_LIST.URL_PATTERN).toContain(url)
+    }
+  )
+
+  const originalRoutesNowPublicOnly = [
+    '/proxies/v8/user/events/list/:uid',
+    '/proxies/v8/user/events/v2/list/:uid',
+    '/proxies/v8/user/event/read/:id',
+    '/proxies/v8/eventprogress/v1/event/state/update',
+    '/proxies/v8/certificate/dynamic/v1/generate',
+  ]
+
+  it.each(originalRoutesNowPublicOnly)(
+    'no longer allows VOLUNTEER on the original %s (moved to its /ngo wrapper)',
+    (url) => {
+      const entry = API_LIST.URL[url]
+
+      expect(entry).toBeDefined()
+      expect(entry.ROLE_CHECK).toContain(ROLE.PUBLIC)
+      expect(entry.ROLE_CHECK).not.toContain(ROLE.VOLUNTEER)
+    }
+  )
+})
