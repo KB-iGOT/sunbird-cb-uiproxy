@@ -110,6 +110,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/event/v4/publish/:do_id': {
@@ -4365,6 +4366,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/mentoring/v1/sessions/update': {
@@ -5028,6 +5030,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/comment/search': {
@@ -5657,6 +5660,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
 
         },
@@ -5665,6 +5669,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/user/events/enroll/summary': {
@@ -5672,6 +5677,7 @@ export const API_LIST = {
             // tslint:disable-next-line: object-literal-sort-keys
             ROLE_CHECK: [
                 ROLE.PUBLIC,
+                ROLE.VOLUNTEER,
             ],
         },
         '/proxies/v8/feedDiscussion/answerPost/like/:id': {
@@ -8939,6 +8945,41 @@ export const API_LIST = {
                  ROLE.PUBLIC,
             ],
         },
+        '/proxies/v8/user/ngo/events/list': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.VOLUNTEER,
+            ],
+        },
+        '/proxies/v8/user/ngo/events/v2/list': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.VOLUNTEER,
+            ],
+        },
+        '/proxies/v8/user/ngo/event/read': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.VOLUNTEER,
+            ],
+        },
+        '/proxies/v8/eventprogress/v1/ngo/event/state/update': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.VOLUNTEER,
+            ],
+        },
+        '/proxies/v8/certificate/dynamic/v1/ngo/generate': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.VOLUNTEER,
+            ],
+        },
     },
     URL_PATTERN:
         [
@@ -10046,5 +10087,10 @@ export const API_LIST = {
             '/proxies/v8/org/v2/hierarchy/org-lookup',
             '/proxies/v8/org/v2/hierarchy/unmapped-orgs',
             '/proxies/v8/cios/v2/onboardContent',
+            '/proxies/v8/user/ngo/events/list',
+            '/proxies/v8/user/ngo/events/v2/list',
+            '/proxies/v8/user/ngo/event/read',
+            '/proxies/v8/eventprogress/v1/ngo/event/state/update',
+            '/proxies/v8/certificate/dynamic/v1/ngo/generate',
         ],
 }
