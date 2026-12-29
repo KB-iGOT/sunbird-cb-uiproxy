@@ -144,6 +144,7 @@ describe('events VOLUNTEER /ngo wrapper routes', () => {
     '/proxies/v8/user/ngo/event/read',
     '/proxies/v8/eventprogress/v1/ngo/event/state/update',
     '/proxies/v8/certificate/dynamic/v1/ngo/generate',
+    '/proxies/v8/event/ngo/batch/enroll',
   ]
 
   it.each(ngoWrapperRoutes)(
@@ -171,6 +172,7 @@ describe('events VOLUNTEER /ngo wrapper routes', () => {
     '/proxies/v8/user/event/read/:id',
     '/proxies/v8/eventprogress/v1/event/state/update',
     '/proxies/v8/certificate/dynamic/v1/generate',
+    '/proxies/v8/event/batch/enroll',
   ]
 
   it.each(originalRoutesNowPublicOnly)(

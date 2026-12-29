@@ -8980,6 +8980,13 @@ export const API_LIST = {
                 ROLE.VOLUNTEER,
             ],
         },
+        '/proxies/v8/event/ngo/batch/enroll': {
+            checksNeeded: [CHECK.ROLE],
+            // tslint:disable-next-line: object-literal-sort-keys
+            ROLE_CHECK: [
+                ROLE.VOLUNTEER,
+            ],
+        },
     },
     URL_PATTERN:
         [
@@ -10092,5 +10099,6 @@ export const API_LIST = {
             '/proxies/v8/user/ngo/event/read',
             '/proxies/v8/eventprogress/v1/ngo/event/state/update',
             '/proxies/v8/certificate/dynamic/v1/ngo/generate',
+            '/proxies/v8/event/ngo/batch/enroll',
         ],
 }
